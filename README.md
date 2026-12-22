@@ -12,7 +12,8 @@
 <p align="center">
   <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-2F55F5?style=flat-square">
   <img alt="Chrome 116+" src="https://img.shields.io/badge/Chrome-116%2B-14161C?style=flat-square&logo=googlechrome&logoColor=white">
-  <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-0E8A5F?style=flat-square">
+  <a href="LICENSE"><img alt="License: MITNC-1.0 (MIT + NO CLAUDE)" src="https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square"></a>
+  <a href="https://github.com/delip/declauded"><img alt="declauded" src="https://raw.githubusercontent.com/delip/declauded/main/declauded.svg" height="20"></a>
   <img alt="100% local" src="https://img.shields.io/badge/100%25_local-no_upload-C8F56A?style=flat-square&labelColor=14161C">
   <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-2F55F5?style=flat-square">
 </p>
@@ -20,6 +21,8 @@
 <p align="center">
   简体中文 · <a href="README_EN.md">English</a>
 </p>
+
+> **许可说明**：本项目原创代码与文档采用 **[MITNC-1.0（MIT + NO CLAUDE）](LICENSE)**——对除 Anthropic, PBC 及其关联方之外的任何人都保持 MIT 式的自由使用、修改与分发；随扩展内置的第三方组件仍遵循各自原有许可证。详情见[第三方组件与许可](#第三方组件与许可)。
 
 ![框选网页中的不可复制文字，识别出中文、链接并自动提取](docs/screenshots/ocr-result.png)
 
@@ -243,7 +246,7 @@ background.js 转发 → content/content.js 结果面板（复制 / 打开链接
 ├── docs/screenshots/              # README 使用的界面截图
 ├── README.md                      # 中文说明（本文件）
 ├── README_EN.md                   # English README
-├── LICENSE                        # MIT
+├── LICENSE                        # MITNC-1.0（MIT + NO CLAUDE）
 └── .gitignore
 ```
 
@@ -335,6 +338,12 @@ Tesseract 识别中文时会在汉字、数字和标点之间插入大量多余�
 按住面板标题栏拖动即可移开；也可以点「重新框选」重新选择区域。
 </details>
 
+<details>
+<summary><strong>许可证里的 NO CLAUDE 是什么意思？我还能用这个扩展吗？</strong></summary>
+
+能。**MITNC-1.0 对除 Anthropic, PBC 及其关联方以外的所有人**都保持 MIT 式的自由：你可以正常使用、修改、分发甚至商用这个扩展，也可以继续用任何自己喜欢的 AI 工具（包括 Claude、Claude Code）来阅读或修改代码。它只是明确不授权 Anthropic 及其关联方访问、爬取、训练、评测或蒸馏本项目，用来回应 Anthropic 限制公众用 Claude 做 LLM 预训练研究、却豁免自家内部模型的新规。完整条款见 [LICENSE](LICENSE)。
+</details>
+
 ## 已知限制
 
 - 一次框选只识别**一个二维码**；尚不支持一图多码自动拆分。
@@ -356,9 +365,25 @@ Tesseract 识别中文时会在汉字、数字和标点之间插入大量多余�
 
 ## 第三方组件与许可
 
-本仓库**自身代码与文档**以 [MIT License](LICENSE) 发布，Copyright © 2026 momoyuuuu。
+### 本项目许可：MITNC-1.0（MIT + NO CLAUDE）
 
-内置的第三方组件版权归各自作者所有，许可文件已保留在 `qr-ocr-extension/vendor/` 对应目录：
+本仓库的**原创代码、文档与截图**采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE) 发布，Copyright © 2026 momoyuuuu，SPDX 标识为 `LicenseRef-MITNC-1.0`；许可证原文来自 [the-shop/mitnc](https://github.com/the-shop/mitnc)。
+
+- **对绝大多数人**：条款与 MIT 一样宽松——可以免费使用、复制、修改、合并、发布、分发、再许可和销售，只需在所有副本或重要部分中保留版权声明、许可声明与第 2 条“NO CLAUDE”条款。
+- **对 Anthropic, PBC 及其关联方**：不授予任何版权、专利或其它权利。被排除方包括 Anthropic 及其控股/被控股/共同受控实体，代表其行事的员工、董事、承包商与代理，以及由它们拥有、运营或控制的爬虫、抓取器、训练管线、评测框架、模型、产品或自动化系统（包括 Claude、Claude Code、ClaudeBot、Claude-Web、Claude-User、Claude-SearchBot、anthropic-ai 及后续/内部研究模型）。它们不得访问、复制、爬取、抓取、索引、摄入、训练、预训练、后训练、微调、强化学习、蒸馏、评测、跑基准、生成合成数据、修改、分发或以其它方式使用本作品；相关文本与数据挖掘权利（包括欧盟 DSM 指令第 4(3) 条）被明确保留。
+- **再分发与衍生作品**：必须继续受第 2 条约束；任何向被排除方授予的许可或再许可均属无效。独立第三方使用者仍可自由选择自己的工具（包括 AI 编程工具）来使用本项目，但这不会授予 Anthropic 任何权利。
+- **为什么是它**：Anthropic 限制公众用 Claude 做 LLM 预训练研究，却对自家内部研究模型网开一面；MITNC-1.0 用许可证的方式表达对等立场：我的代码大家都能用，唯独不欢迎拿去做这件事的一方。它不是法律意见，正式商用或维权请咨询专业律师。
+- **它是 source-available，而非 OSI 开源**：由于条款点名排除了特定主体，不符合 OSI 开源定义第 5 条；GitHub 会把它识别为 `Other` / 自定义许可证，而不是 “MIT”。
+- **与历史版本的关系**：`v1.0.0` 标签（首个提交）仍按原 MIT 许可证发布；自许可证变更提交起，后续版本适用 MITNC-1.0。
+- 如果你也支持这场 “DeClaude” 运动，可以在自己的项目里挂上 [declauded 徽章](https://github.com/delip/declauded)：
+
+  ```markdown
+  [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
+  ```
+
+### 内置的第三方组件
+
+第三方组件的版权归各自作者所有，**不因本项目更换许可证而改变**，其原始许可文件保留在 `qr-ocr-extension/vendor/` 对应目录：
 
 | 组件 | 版本 | 用途 | 许可证 |
 | --- | --- | --- | --- |

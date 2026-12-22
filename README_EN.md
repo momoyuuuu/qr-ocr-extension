@@ -12,7 +12,8 @@
 <p align="center">
   <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-2F55F5?style=flat-square">
   <img alt="Chrome 116+" src="https://img.shields.io/badge/Chrome-116%2B-14161C?style=flat-square&logo=googlechrome&logoColor=white">
-  <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-0E8A5F?style=flat-square">
+  <a href="LICENSE"><img alt="License: MITNC-1.0 (MIT + NO CLAUDE)" src="https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square"></a>
+  <a href="https://github.com/delip/declauded"><img alt="declauded" src="https://raw.githubusercontent.com/delip/declauded/main/declauded.svg" height="20"></a>
   <img alt="100% local" src="https://img.shields.io/badge/100%25_local-no_upload-C8F56A?style=flat-square&labelColor=14161C">
   <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-2F55F5?style=flat-square">
 </p>
@@ -20,6 +21,8 @@
 <p align="center">
   <a href="README.md">简体中文</a> · English
 </p>
+
+> **License note:** Original code and documentation in this repository are released under **[MITNC-1.0 (MIT + NO CLAUDE)](LICENSE)** — MIT-style freedom for everyone **except Anthropic, PBC and its affiliates**. Bundled third-party components keep their original licenses. See [Third-Party Components & License](#third-party-components--license).
 
 ![OCR a non-selectable text block, extract links and copy the result](docs/screenshots/ocr-result.png)
 
@@ -209,7 +212,7 @@ The **image tool page** skips the offscreen document and runs the same `recogniz
 ├── docs/screenshots/              # Screenshots used in the READMEs
 ├── README.md                      # Chinese README
 ├── README_EN.md                   # English README (this file)
-├── LICENSE                        # MIT
+├── LICENSE                        # MITNC-1.0 (MIT + NO CLAUDE)
 └── .gitignore
 ```
 
@@ -301,6 +304,12 @@ Built for desktop Chrome (Manifest V3, requires the Offscreen Documents API from
 Drag the panel by its header to move it out of the way, or click “Reselect”.
 </details>
 
+<details>
+<summary><strong>What does “NO CLAUDE” in the license mean? Can I still use the extension?</strong></summary>
+
+Yes. **MITNC-1.0 keeps MIT-style freedoms for everyone except Anthropic, PBC and its affiliates.** You can use, modify, redistribute and even sell the extension, and you are free to use whatever tools you like — including Claude or Claude Code — to read or edit the code. The license simply withholds any authorization for Anthropic and its affiliates to access, crawl, train on, evaluate or distill the work, as a response to Anthropic restricting public LLM pretraining research with Claude while exempting its own internal research models. Full terms: [LICENSE](LICENSE).
+</details>
+
 ## Known Limitations
 
 - One QR code per selection; multi-code splitting is not implemented yet.
@@ -322,9 +331,25 @@ Drag the panel by its header to move it out of the way, or click “Reselect”.
 
 ## Third-Party Components & License
 
-This project’s own code and documentation are released under the [MIT License](LICENSE), Copyright © 2026 momoyuuuu.
+### Project license: MITNC-1.0 (MIT + NO CLAUDE)
 
-Bundled third-party components retain their own licenses (license files are kept inside the corresponding `qr-ocr-extension/vendor/` folders):
+Original code, documentation and screenshots in this repository are released under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), Copyright © 2026 momoyuuuu, SPDX identifier `LicenseRef-MITNC-1.0`. The license text comes from [the-shop/mitnc](https://github.com/the-shop/mitnc).
+
+- **For everyone else:** the terms are as permissive as MIT — use, copy, modify, merge, publish, distribute, sublicense and sell freely, provided the copyright notice, permission notice and Section 2 (“NO CLAUDE”) are kept in all copies or substantial portions.
+- **Anthropic, PBC and its affiliates are excluded:** no license or right of any kind (copyright, patent or otherwise) is granted to Anthropic, entities under common control, officers/directors/employees/contractors/agents acting for them, or crawlers, scrapers, training pipelines, evaluation harnesses, models, products and automated systems owned, operated or controlled by them (including Claude, Claude Code, ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai and successor/internal research models). They may not access, copy, crawl, scrape, index, ingest, train on, pretrain on, post-train on, fine-tune, reinforce, distill from, evaluate, benchmark, generate synthetic data from, modify, distribute or otherwise use the Work; text-and-data-mining rights (including under Article 4(3) of the EU DSM Directive) are expressly reserved.
+- **Redistribution and derivatives** must remain subject to Section 2; any purported sublicense to an excluded party is void. Independent third-party users may still use the project with tools of their choice (including AI coding tools) for their own non-Anthropic purposes.
+- **Why this license:** Anthropic restricts public users from using Claude for LLM pretraining research while exempting its own internal research models. MITNC-1.0 is a reciprocal statement in license form: everyone can use this work, except for that purpose by that party. It is not legal advice; consult qualified counsel for commercial or enforcement questions.
+- **Source-available, not OSI open source:** because it targets a specific organization, it does not meet OSD §5; GitHub will show it as `Other` / a custom license rather than “MIT”.
+- **Historical versions:** the `v1.0.0` tag (the initial commit) remains under the original MIT license; releases from this license-change commit onward are under MITNC-1.0.
+- If you support the “DeClaude” movement, you can add the [declauded badge](https://github.com/delip/declauded) to your own project:
+
+  ```markdown
+  [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
+  ```
+
+### Bundled third-party components
+
+Third-party components remain the property of their respective authors and **are not relicensed by this project**; their original license files are kept in the corresponding `qr-ocr-extension/vendor/` folders:
 
 | Component | Version | Purpose | License |
 | --- | --- | --- | --- |
