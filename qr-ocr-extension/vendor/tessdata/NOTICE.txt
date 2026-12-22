@@ -1,0 +1,3 @@
+Tesseract language data: chi_sim.traineddata.gz, eng.traineddata.gz
+Source: @tesseract.js-data/chi_sim and @tesseract.js-data/eng (4.0.0_best_int), derived from tessdata_best.
+License: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)

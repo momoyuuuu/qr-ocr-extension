@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# WorkBuddy / local session artifacts
+.workbuddy/
+*.miora
+
+# Local build / test artifacts
+node_modules/
+*.log
+*.zip
+test-results/
+playwright-report/

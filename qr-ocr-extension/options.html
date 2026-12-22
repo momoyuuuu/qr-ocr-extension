@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设置 · 框选识图</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 8.6V5.9A1.9 1.9 0 0 1 5.9 4h2.7M15.4 4h2.7A1.9 1.9 0 0 1 20 5.9v2.7M20 15.4v2.7a1.9 1.9 0 0 1-1.9 1.9h-2.7M8.6 20H5.9A1.9 1.9 0 0 1 4 18.1v-2.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="8.8" y="8.8" width="6.4" height="6.4" rx="1.6" fill="currentColor"/></svg>
+      </span>
+      <div>
+        <div class="brand-title">框选识图</div>
+        <div class="brand-sub">二维码 · 文字 OCR · 链接提取</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-secondary" id="openToolBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4.5 16.8l4.4-4a1.6 1.6 0 0 1 2.1 0l2.6 2.3 1.8-1.5a1.6 1.6 0 0 1 2 0l2.1 1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        打开图片识别工具
+      </button>
+    </div>
+  </header>
+
+  <main class="options-main">
+    <section class="hero card">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">本地识别 · 无需联网 · 截图不上传</div>
+        <h1>让屏幕上复制不了的文字，<br>也能被选中。</h1>
+        <p>点击插件图标或按下快捷键，在任意网页上主动拖拽框选一块区域：自动识别其中的二维码，或提取无法复制的文字与链接。</p>
+        <div class="hero-chips">
+          <span class="chip">二维码解码</span>
+          <span class="chip">中英文 OCR</span>
+          <span class="chip">链接自动提取</span>
+          <span class="chip">全部本地完成</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-window">
+          <div class="art-bar"><i></i><i></i><i></i></div>
+          <div class="art-lines">
+            <span style="width: 72%"></span>
+            <span style="width: 92%"></span>
+            <span style="width: 58%"></span>
+          </div>
+          <div class="art-select"></div>
+          <div class="art-tooltip">
+            <span class="art-tooltip-dot"></span>
+            <span>已识别 · 2 个链接</span>
+          </div>
+          <div class="art-corner tl"></div>
+          <div class="art-corner tr"></div>
+          <div class="art-corner bl"></div>
+          <div class="art-corner br"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card setting-card">
+      <div class="setting-head">
+        <div>
+          <h2>识别偏好</h2>
+          <p>修改后自动保存，下一次框选立即生效。</p>
+        </div>
+        <span class="saved-chip" id="savedChip">已自动保存</span>
+      </div>
+
+      <div class="setting-group">
+        <div class="group-label">
+          <span class="group-title">默认识别模式</span>
+          <span class="group-desc">框选浮层顶部也可以随时用 1 / 2 / 3 或鼠标切换</span>
+        </div>
+        <div class="option-grid three" role="radiogroup" aria-label="默认识别模式">
+          <label class="option-card">
+            <input type="radio" name="mode" value="auto">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="option-body">
+              <span class="option-title">自动 <em>推荐</em></span>
+              <span class="option-text">先尝试解码二维码；没有二维码时，自动识别图中文字并提取链接。</span>
+            </span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="mode" value="qr">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="option-body">
+              <span class="option-title">仅二维码</span>
+              <span class="option-text">只解码二维码，速度最快；支持链接、WiFi、名片、纯文本等内容。</span>
+            </span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="mode" value="ocr">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="option-body">
+              <span class="option-title">仅文字 OCR</span>
+              <span class="option-text">跳过二维码，直接把选区里的文字转成可复制文本，并列出链接。</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="setting-divider"></div>
+
+      <div class="setting-group">
+        <div class="group-label">
+          <span class="group-title">OCR 识别语言</span>
+          <span class="group-desc">语言包已内置在插件中；只选需要的语言可以减少首次加载时间</span>
+        </div>
+        <div class="option-grid three compact" role="radiogroup" aria-label="OCR 识别语言">
+          <label class="option-card">
+            <input type="radio" name="ocrLangs" value="chi_sim+eng">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="option-body">
+              <span class="option-title">中文 + 英文 <em>推荐</em></span>
+              <span class="option-text">适合大多数中文网页截图，也能识别其中的英文与网址。</span>
+            </span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="ocrLangs" value="chi_sim">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="option-body">
+              <span class="option-title">仅中文</span>
+              <span class="option-text">只加载简体中文模型，适合纯中文内容。</span>
+            </span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="ocrLangs" value="eng">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="option-body">
+              <span class="option-title">仅英文</span>
+              <span class="option-text">只加载英文模型，启动更快，适合英文界面与网址。</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card shortcut-card">
+      <div class="shortcut-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 10h1M10 10h1M13.5 10h1M17 10h.5M7 14h10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </div>
+      <div class="shortcut-copy">
+        <div class="shortcut-title">快捷键框选</div>
+        <div class="shortcut-desc">在任意网页按下快捷键即可开始框选；如果快捷键没有反应，可能与其他扩展或系统快捷键冲突，可以重新设置。</div>
+      </div>
+      <div class="shortcut-actions">
+        <span class="shortcut-keys" id="shortcutDisplay">读取中…</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="editShortcutBtn">修改快捷键</button>
+      </div>
+    </section>
+
+    <section class="steps">
+      <div class="step card">
+        <div class="step-num">01</div>
+        <div class="step-title">触发框选</div>
+        <div class="step-text">点击浏览器工具栏中的插件图标、按快捷键，或右键页面选择「框选识别二维码 / 文字」。</div>
+      </div>
+      <div class="step card">
+        <div class="step-num">02</div>
+        <div class="step-title">拖拽框住目标</div>
+        <div class="step-text">按住鼠标左键拖拽，框住二维码或无法复制的文字区域，松开鼠标即开始识别。</div>
+      </div>
+      <div class="step card">
+        <div class="step-num">03</div>
+        <div class="step-title">复制或打开</div>
+        <div class="step-text">在一键复制二维码内容、识别文字或提取出的链接，也可以直接打开链接。</div>
+      </div>
+    </section>
+
+    <section class="helper card">
+      <div class="helper-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 7.8v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="helper-text">
+        <strong>两个小提示</strong>
+        <span>1. 在 <code>chrome://</code> 页面、Chrome 应用商店或内置 PDF 阅读器中，浏览器不允许插件截屏或注入脚本——请右键点击插件图标，选择「打开图片识别工具」，把截图粘贴或拖入即可识别。<br>2. 建议先把插件图标固定到工具栏：点击地址栏右侧的拼图图标，找到「框选识图」并点「固定」。</span>
+      </div>
+    </section>
+
+    <footer class="options-foot">
+      框选识图 v1.0.0 · 二维码解码（jsQR）与 OCR（Tesseract.js）均随插件内置并在本机运行，不发起任何网络请求。
+    </footer>
+  </main>
+
+  <div class="page-toast" id="pageToast" role="status" aria-live="polite"></div>
+
+  <script src="shared/common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

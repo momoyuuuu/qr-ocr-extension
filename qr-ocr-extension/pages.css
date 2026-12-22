@@ -1,0 +1,145 @@
+/* 设置页与图片工具页共用的基础样式 */
+:root {
+  --ink: #14161C;
+  --muted: #6B7280;
+  --soft-muted: #8C93A2;
+  --line: #E5E7EE;
+  --soft: #F5F6F9;
+  --paper: #FFFFFF;
+  --accent: #2F55F5;
+  --accent-hover: #2345D8;
+  --accent-soft: #EDF1FF;
+  --lime: #C8F56A;
+  --ok: #0E8A5F;
+  --ok-soft: #E6F6EF;
+  --err: #C9372C;
+  --err-soft: #FDECEA;
+  --mono: "SFMono-Regular", "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: #F2F4F8;
+  background-image:
+    radial-gradient(900px 420px at 88% -8%, rgba(47, 85, 245, 0.10), transparent 62%),
+    radial-gradient(760px 380px at -6% 0%, rgba(200, 245, 106, 0.24), transparent 60%);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; }
+
+/* ---------- 顶部品牌栏 ---------- */
+.site-header {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 26px 24px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark {
+  flex: none;
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: #14161C;
+  color: var(--lime);
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 16px rgba(20, 22, 28, 0.22);
+}
+.brand-mark svg { width: 24px; height: 24px; display: block; }
+.brand-title { font-size: 18px; font-weight: 750; letter-spacing: 0.3px; line-height: 1.25; }
+.brand-sub { margin-top: 2px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+
+/* ---------- 按钮 ---------- */
+.btn {
+  appearance: none; -webkit-appearance: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 38px; padding: 0 16px;
+  border-radius: 10px; border: 1px solid transparent; margin: 0;
+  font-size: 13.5px; font-weight: 600; line-height: 1; white-space: nowrap;
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
+}
+.btn svg { width: 15px; height: 15px; flex: none; display: block; }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn-primary {
+  background: var(--accent); color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(47, 85, 245, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: #FFFFFF; color: var(--ink); border-color: var(--line); box-shadow: 0 1px 2px rgba(20, 22, 28, 0.04); }
+.btn-secondary:hover { background: var(--soft); border-color: #D2D6E1; }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: rgba(20, 22, 28, 0.06); }
+.btn-sm { height: 32px; padding: 0 11px; font-size: 12.5px; border-radius: 9px; }
+.btn-sm svg { width: 14px; height: 14px; }
+.btn-danger-soft { background: var(--err-soft); color: var(--err); }
+.btn-danger-soft:hover { background: #FADCD9; }
+
+/* ---------- 卡片与通用元素 ---------- */
+.card {
+  background: var(--paper);
+  border: 1px solid rgba(20, 22, 28, 0.07);
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(18, 24, 40, 0.07), 0 2px 6px rgba(18, 24, 40, 0.04);
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 20px 0; }
+.card-head h2 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.2px; line-height: 1.4; }
+.card-hint { font-size: 12px; color: var(--soft-muted); display: inline-flex; align-items: center; gap: 6px; }
+.card-hint::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #21A36A; box-shadow: 0 0 0 3px rgba(33, 163, 106, 0.14); }
+
+kbd {
+  display: inline-block; padding: 2px 6px; border-radius: 5px;
+  border: 1px solid var(--line); background: #FFFFFF;
+  font-family: var(--mono); font-size: 11px; line-height: 1.5; color: #3A4050;
+  box-shadow: 0 1px 0 rgba(20, 22, 28, 0.06);
+}
+
+.mode-switch {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+  border-radius: 10px; background: var(--soft); border: 1px solid #ECEEF4; flex: none;
+}
+.mode-switch button {
+  appearance: none; -webkit-appearance: none; border: 0; background: transparent; margin: 0;
+  height: 28px; padding: 0 12px; border-radius: 7px;
+  font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 28px; cursor: pointer; white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+.mode-switch button:hover { color: var(--ink); }
+.mode-switch button.active { background: #FFFFFF; color: var(--ink); box-shadow: 0 1px 3px rgba(20, 22, 28, 0.12); }
+.mode-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* 页面级轻提示 */
+.page-toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 100;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px; border-radius: 10px;
+  background: #14161C; color: #FFFFFF;
+  font-size: 13px; font-weight: 500; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.26);
+  opacity: 0; transform: translate(-50%, 8px); pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.page-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.page-toast.error { background: #8F1D16; }
+
+@media (max-width: 640px) {
+  .site-header { padding: 18px 16px 10px; }
+  .brand-sub { display: none; }
+}
